@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue · MedOne Medical Supply</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c8c'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span data-ic="chevron"></span><span id="crumbCat">Catalogue</span>
+  </div>
+  <div class="sec-head" style="margin-bottom:18px">
+    <div>
+      <span class="eyebrow">Catalog</span>
+      <h2 style="margin-top:12px" id="shopTitle">All products</h2>
+      <p id="shopDesc">10 categories · 47 SKUs, from turnkey systems to bulk consumables.</p>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <aside class="filters">
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div class="filter-list" id="fCat"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Certification</h4>
+        <div id="fCert"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Price range (CNY)</h4>
+        <div class="range-row">
+          <input type="number" id="fMin" placeholder="Min" min="0">
+          <span class="muted tiny">—</span>
+          <input type="number" id="fMax" placeholder="Max" min="0">
+        </div>
+        <div class="row row--wrap" style="margin-top:8px;gap:6px" id="fRanges"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Availability</h4>
+        <label class="chk"><input type="checkbox" id="fStock"> In stock only</label>
+      </div>
+      <div class="filter-group">
+        <button class="btn btn--ghost btn--sm btn--block" id="fReset" type="button">Reset filters</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="shop-toolbar">
+        <div class="toolbar-info"><b id="resCount">0</b> products <span id="activeChips" class="row row--wrap" style="display:inline-flex;gap:6px;margin-left:10px"></span></div>
+        <div class="sort-tabs" id="sortTabs">
+          <button class="sort-tab is-active" data-sort="default">Relevance</button>
+          <button class="sort-tab" data-sort="sold">Best selling</button>
+          <button class="sort-tab" data-sort="asc">Price ↑</button>
+          <button class="sort-tab" data-sort="desc">Price ↓</button>
+        </div>
+      </div>
+      <div class="grid prod-grid prod-grid--3" id="shopGrid"></div>
+      <div style="text-align:center;margin-top:26px">
+        <button class="btn btn--ghost" id="loadMore" type="button">Load more products</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>
