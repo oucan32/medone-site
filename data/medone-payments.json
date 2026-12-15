@@ -1,0 +1,394 @@
+{
+  "exportedAt": "2026-12-08T11:35:18.038Z",
+  "settings": {
+    "storeName": "MedOne Medical Supply",
+    "storeSub": "MEDICAL SUPPLY",
+    "hotline": "+852 5233 6542",
+    "email": "laughing_0616@qq.com",
+    "address": "ROOM 705, 7/F, KWONG KIN TRADE CENTRE, 5 KIN FAT STREET, TUEN MUN, HK",
+    "companyEn": "SURPRISE TALENT LIMITED",
+    "companyCn": "勐鴻有限公司",
+    "brNo": "65969045-000-04-26-9",
+    "crNo": "2357841",
+    "currency": "CNY",
+    "usdRate": 7.2,
+    "hkdRate": 1.085,
+    "shippingFee": 0,
+    "freeShipOver": 0,
+    "taxRate": 0,
+    "quoteNote": "Quotation-only items need a confirmed configuration and price before a contract is issued; they are not paid online.",
+    "deliveryNote": "Capital equipment ships in 3–7 business days; installation and commissioning are scheduled with our engineers."
+  },
+  "payments": [
+    {
+      "id": "bank_transfer",
+      "enabled": true,
+      "name": "DBS Hong Kong · Multi-currency TT",
+      "type": "offline",
+      "icon": "bank",
+      "desc": "TT / SWIFT wire transfer, HKD / CNY / USD accounts, 1–3 business days",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 0,
+      "badge": "Official account",
+      "badgeTone": "brand",
+      "note": "Wire and intermediary bank charges are borne by the payer (SHA). Always quote the order number in the remittance field, otherwise finance cannot reconcile the payment.",
+      "instructions": "Send the transfer to the account below (USD or HKD clears fastest). Quote the last 6 characters of your order number in the remittance information, then email the receipt to laughing_0616@qq.com or send it to your sales contact. Orders ship within 1 business day of funds clearing.",
+      "account": {
+        "Beneficiary": "SURPRISE TALENT LIMITED",
+        "Beneficiary (Chinese)": "勐鴻有限公司",
+        "Account No.": "002780163",
+        "Bank": "DBS Bank (Hong Kong) Limited",
+        "Bank Code": "016",
+        "SWIFT / BIC": "DHBKHKHHXXX",
+        "Account currencies": "HKD / CNY / USD (multi-currency)",
+        "Branch address": "G/F, Central Centre, 99 Queen's Road Central, Central, Hong Kong"
+      },
+      "fields": [
+        {
+          "key": "currency",
+          "label": "Remittance currency",
+          "type": "select",
+          "required": true,
+          "options": [
+            "HKD",
+            "CNY",
+            "USD"
+          ]
+        },
+        {
+          "key": "po",
+          "label": "Purchase order / PO number",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. PO-2026-0417"
+        },
+        {
+          "key": "payer",
+          "label": "Paying entity",
+          "type": "text",
+          "required": true,
+          "placeholder": "Must match the contract / invoice party"
+        },
+        {
+          "key": "swift_ref",
+          "label": "SWIFT reference (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "As shown on your bank receipt"
+        }
+      ]
+    },
+    {
+      "id": "dbs_fps",
+      "enabled": true,
+      "name": "FPS — Faster Payment System (HKD)",
+      "type": "offline",
+      "icon": "wallet",
+      "desc": "Local Hong Kong transfer, instant 24/7, no fee",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 1000000,
+      "badge": "Instant HKD",
+      "badgeTone": "ok",
+      "note": "Hong Kong bank accounts only. Settled in HKD at the DBS rate on the payment date; per-transfer limit depends on your bank (HK$1,000,000 default).",
+      "instructions": "In your banking app choose FPS / local transfer, enter FPS ID 133254789 or search SURPRISE TALENT LIMITED, send the HKD amount and quote your order number in the message.",
+      "account": {
+        "FPS ID": "133254789",
+        "Beneficiary": "SURPRISE TALENT LIMITED",
+        "Account": "002780163 (HKD)",
+        "Bank": "DBS Bank (Hong Kong) Limited (016)"
+      },
+      "fields": [
+        {
+          "key": "fps_ref",
+          "label": "FPS transaction reference (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Helps finance match your payment"
+        },
+        {
+          "key": "fps_bank",
+          "label": "Paying bank",
+          "type": "text",
+          "required": false,
+          "placeholder": "e.g. HSBC / Bank of China (HK)"
+        }
+      ]
+    },
+    {
+      "id": "alipay_qr",
+      "enabled": false,
+      "name": "Alipay QR",
+      "type": "qr",
+      "icon": "qr",
+      "desc": "Requires a mainland acquiring entity — not enabled yet",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 50000,
+      "badge": "Coming soon",
+      "badgeTone": "",
+      "note": "The Hong Kong entity has no mainland acquiring account yet. Replace the QR payload with your own merchant code and enable it in the admin panel.",
+      "instructions": "Scan the QR code with Alipay to complete payment. The order status updates within 10 seconds of success.",
+      "qrText": "ALIPAY:medone@example.com",
+      "fields": [
+        {
+          "key": "alipay_account",
+          "label": "Paying Alipay account (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For reconciliation"
+        }
+      ]
+    },
+    {
+      "id": "wechat_qr",
+      "enabled": false,
+      "name": "WeChat Pay",
+      "type": "qr",
+      "icon": "qr",
+      "desc": "Requires a mainland acquiring entity — not enabled yet",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 50000,
+      "badge": "Coming soon",
+      "badgeTone": "",
+      "note": "Not connected for the Hong Kong entity. Replace the QR payload in the admin panel to enable.",
+      "instructions": "Scan with WeChat and quote your order number in the payment note.",
+      "qrText": "WECHAT:medone-pay",
+      "fields": []
+    },
+    {
+      "id": "unionpay_link",
+      "enabled": false,
+      "name": "UnionPay card / hosted checkout",
+      "type": "redirect",
+      "icon": "card",
+      "desc": "Requires a licensed acquirer — not enabled yet",
+      "feePercent": 0.6,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 0,
+      "badge": "Not connected",
+      "badgeTone": "",
+      "note": "A 0.6% processing fee applies and is included in the total.",
+      "instructions": "Click \"Proceed to payment\" to open the secure checkout page; you will be returned here after 3-D Secure verification.",
+      "redirectUrl": "https://pay.example-gateway.com/checkout?order={ORDER_NO}&amount={AMOUNT}&currency=CNY",
+      "fields": [
+        {
+          "key": "billing_email",
+          "label": "Email for the e-receipt",
+          "type": "email",
+          "required": true,
+          "placeholder": "finance@your-hospital.com"
+        }
+      ]
+    },
+    {
+      "id": "usdt_trc20",
+      "enabled": true,
+      "name": "USDT (TRC20)",
+      "type": "crypto",
+      "icon": "crypto",
+      "desc": "Cross-border settlement at the rate of the payment date",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 0,
+      "badge": "Cross-border",
+      "badgeTone": "gold",
+      "note": "TRC20 network only. Do not send via ERC20 or any other network — funds cannot be recovered.",
+      "instructions": "Transfer the equivalent USDT to the address below. Orders are released after 20 confirmations.",
+      "account": {
+        "Network": "TRON (TRC20)",
+        "Receiving address": "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+        "Reference rate": "1 USDT ≈ 7.20 CNY"
+      },
+      "fields": [
+        {
+          "key": "txid",
+          "label": "Transaction hash (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Speeds up manual verification"
+        }
+      ]
+    },
+    {
+      "id": "installment",
+      "enabled": true,
+      "name": "Instalments (6 / 12 months)",
+      "type": "installment",
+      "icon": "split",
+      "desc": "30% down payment, balance monthly, subject to credit review",
+      "feePercent": 3.5,
+      "feeFixed": 0,
+      "minAmount": 5000,
+      "maxAmount": 0,
+      "badge": "From ¥5,000",
+      "badgeTone": "",
+      "note": "A 3.5% instalment service fee is charged once. Business licence and 6 months of bank statements required.",
+      "instructions": "Risk control will contact you within 1 business day to complete the credit review; the instalment agreement is signed after approval.",
+      "installments": [
+        6,
+        12
+      ],
+      "fields": [
+        {
+          "key": "installment_term",
+          "label": "Term",
+          "type": "select",
+          "required": true,
+          "options": [
+            "6 months",
+            "12 months"
+          ]
+        },
+        {
+          "key": "company",
+          "label": "Applicant company",
+          "type": "text",
+          "required": true,
+          "placeholder": "As per business licence"
+        },
+        {
+          "key": "license_no",
+          "label": "Business registration number",
+          "type": "text",
+          "required": true,
+          "placeholder": "18 characters"
+        }
+      ]
+    },
+    {
+      "id": "cod",
+      "enabled": true,
+      "name": "Cash on delivery",
+      "type": "cod",
+      "icon": "cod",
+      "desc": "Inspect on arrival, pay the courier — selected regions only",
+      "feePercent": 0,
+      "feeFixed": 80,
+      "minAmount": 0,
+      "maxAmount": 200000,
+      "badge": "+¥80 service fee",
+      "badgeTone": "",
+      "note": "Available in selected metro areas only; single order ≤ ¥200,000; ID verification required on delivery.",
+      "instructions": "Inspect the goods with the courier and pay on the spot. Card payment and bank QR are both accepted.",
+      "fields": [
+        {
+          "key": "delivery_window",
+          "label": "Preferred delivery window",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Morning 09:00–12:00",
+            "Afternoon 13:00–18:00",
+            "Any time on a weekday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net30",
+      "enabled": true,
+      "name": "Net 30 account terms",
+      "type": "invoice",
+      "icon": "invoice",
+      "desc": "Ship first, settle within 30 days — contracted customers",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 10000,
+      "maxAmount": 0,
+      "badge": "Contract customers",
+      "badgeTone": "brand",
+      "note": "Requires a signed annual framework agreement and completed corporate verification. Credit limit subject to review.",
+      "instructions": "The order enters credit review; once approved it is released for shipment and the 30-day term starts from delivery.",
+      "fields": [
+        {
+          "key": "contract_no",
+          "label": "Framework agreement number",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. FW-2026-0088"
+        },
+        {
+          "key": "credit_code",
+          "label": "Business registration number",
+          "type": "text",
+          "required": true,
+          "placeholder": "18 characters"
+        }
+      ]
+    },
+    {
+      "id": "gov_invoice",
+      "enabled": true,
+      "name": "Public tender / hospital settlement",
+      "type": "invoice",
+      "icon": "building",
+      "desc": "Settle against the tender award and contract, direct treasury payment supported",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 0,
+      "badge": "Tenders",
+      "badgeTone": "gold",
+      "note": "For public hospitals, CDC and government procurement. Tender number and contract scan required.",
+      "instructions": "A tender specialist will contact you, issue the commercial invoice against the contract milestones and follow up on collection.",
+      "fields": [
+        {
+          "key": "hospital",
+          "label": "Purchasing organisation",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. XX Municipal First People's Hospital"
+        },
+        {
+          "key": "tender_no",
+          "label": "Tender / contract number",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. ZFCG-2026-1187"
+        },
+        {
+          "key": "delivery_note",
+          "label": "Delivery and acceptance requirements",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Phased delivery, installation training, acceptance criteria…"
+        }
+      ]
+    },
+    {
+      "id": "custom_channel",
+      "enabled": false,
+      "name": "Custom channel (example)",
+      "type": "redirect",
+      "icon": "link",
+      "desc": "Any channel you add in the admin panel — link, fields and fee are configurable",
+      "feePercent": 0,
+      "feeFixed": 0,
+      "minAmount": 0,
+      "maxAmount": 0,
+      "badge": "Extensible",
+      "badgeTone": "",
+      "note": "Disabled by default. Enable it and replace the URL with your own gateway.",
+      "instructions": "You will be redirected to the custom payment page.",
+      "redirectUrl": "https://your-gateway.example.com/pay?order={ORDER_NO}&amount={AMOUNT}",
+      "fields": [
+        {
+          "key": "note",
+          "label": "Note",
+          "type": "text",
+          "required": false,
+          "placeholder": "Example custom field"
+        }
+      ]
+    }
+  ]
+}
