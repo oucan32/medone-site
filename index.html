@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedOne Medical Supply · Full-category medical equipment</title>
+<meta name="description" content="Medical imaging, monitoring and life support, surgical endoscopy, IVD, dental, ophthalmic, rehabilitation, laboratory, home health and consumables — ten categories sourced in one place. Bank transfer, FPS, instalments, account terms and configurable payment channels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c8c'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">Hong Kong entity · BR 65969045</span>
+      <h1>Full-category medical equipment<br><em>one-stop</em> sourcing, compliant delivery</h1>
+      <p class="hero-sub">From 3.0T MRI to single-use IV cannulas: 10 categories, 47 SKUs and turnkey installation — quotation, contract, commissioning and cold-chain logistics handled in one order.</p>
+      <div class="hero-cta">
+        <a class="btn btn--lg" href="shop.html">Browse the catalogue <span data-ic="arrow"></span></a>
+        <a class="btn btn--lg btn--ghost" href="#pay">Payment options <span data-ic="card"></span></a>
+      </div>
+      <div class="hero-stats">
+        <div><b>10</b><span>Categories covered</span></div>
+        <div><b>47</b><span>SKUs available</span></div>
+        <div><b>480+</b><span>Supply partners</span></div>
+        <div><b>24h</b><span>Quotation turnaround</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <b>Ready to ship today</b>
+          <span><i class="dot"></i>Live stock sync</span>
+        </div>
+        <div class="hero-art" id="heroArt"></div>
+        <div class="hero-chips" id="heroChips"></div>
+      </div>
+      <div class="float-card float-card--a">
+        <span class="fc-ic" data-ic="shield"></span>
+        <span><b>Payment verified</b><span>DBS Hong Kong · multi-currency</span></span>
+      </div>
+      <div class="float-card float-card--b">
+        <span class="fc-ic" data-ic="truck"></span>
+        <span><b>Cold chain</b><span>Temperature logs on request</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Full Category</span>
+        <h2 style="margin-top:12px">Browse every medical device category</h2>
+        <p>Grouped by clinical department and use case. Pick a category to jump into the filtered catalogue.</p>
+      </div>
+      <a class="btn btn--ghost" href="shop.html">All products <span data-ic="arrow"></span></a>
+    </div>
+    <div class="grid cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="section section--tight" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Best Sellers</span>
+        <h2 style="margin-top:12px">Best sellers &amp; turnkey systems</h2>
+        <p>The lists hospitals, clinics and distributors reorder most: tender packages, department build-outs and consumable top-ups.</p>
+      </div>
+      <div class="sort-tabs" id="homeTabs"></div>
+    </div>
+    <div class="grid prod-grid" id="homeGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CUSTOM PAYMENT ============ -->
+<section class="section" id="pay">
+  <div class="container">
+    <div class="pay-strip">
+      <div class="pay-strip-inner">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#8fe8dc">Custom Checkout</span>
+          <h2 style="margin-top:14px">Custom payment: configured around your procurement process</h2>
+          <p>Wire transfer, FPS, hosted card checkout, USDT, instalments, cash on delivery, Net 30 terms, public-tender settlement — every channel's availability, fee, limit, beneficiary details and required fields are configured in the admin console and take effect at checkout immediately.</p>
+          <div class="pay-methods" id="payMethods"></div>
+          <div class="row row--wrap" style="margin-top:22px">
+            <a class="btn" href="checkout.html">Try the checkout <span data-ic="arrow"></span></a>
+            <a class="btn btn--ghost" href="admin.html" style="background:transparent;color:#dff3f4;border-color:rgba(255,255,255,.28)">Open payment settings <span data-ic="sliders"></span></a>
+          </div>
+        </div>
+        <div class="pay-mock" id="payMock"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section section--tight" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Service</span>
+        <h2 style="margin-top:12px">Delivery support from contract to commissioning</h2>
+        <p>Capital equipment ships with on-site installation, clinical training and annual maintenance; consumables ship as direct factory batches with shelf-life control.</p>
+      </div>
+    </div>
+    <div class="grid svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <p class="tiny muted" style="text-align:center;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px">Supply partners (selection)</p>
+    <div class="brand-strip" id="brandStrip"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container" style="max-width:900px">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2 style="margin-top:12px">Procurement and payment questions</h2>
+      </div>
+    </div>
+    <div id="faqList" style="display:grid;gap:10px"></div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow">RFQ</span>
+        <h2 style="margin-top:12px">Have a tender document or a department configuration list?</h2>
+        <p>Send us the specifications, quantities and delivery dates. We return a duty-paid quotation, authorisation letters and a configuration proposal within 24 hours. Price-on-request equipment is quoted offline and settled by contract.</p>
+      </div>
+      <div class="row" style="gap:10px">
+        <a class="btn btn--lg btn--dark" href="shop.html">Start selecting <span data-ic="arrow"></span></a>
+        <a class="btn btn--lg btn--ghost" href="mailto:laughing_0616@qq.com">Send requirements <span data-ic="mail"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
