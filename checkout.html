@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · MedOne Medical Supply</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7c8c'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container" style="padding-top:22px;padding-bottom:60px">
+  <div class="breadcrumb"><a href="index.html">Home</a><span data-ic="chevron"></span><a href="shop.html">Catalogue</a><span data-ic="chevron"></span><span>Checkout</span></div>
+
+  <div class="steps" id="coSteps">
+    <div class="step is-active" data-step="1"><i>1</i>Review order</div><div class="step-line"></div>
+    <div class="step" data-step="2"><i>2</i>Details &amp; payment</div><div class="step-line"></div>
+    <div class="step" data-step="3"><i>3</i>Confirmation</div>
+  </div>
+
+  <div id="coRoot"></div>
+
+  <section style="margin-top:44px">
+    <div class="sec-head" style="margin-bottom:14px">
+      <div><span class="eyebrow">Orders</span><h2 style="margin-top:12px;font-size:22px">My orders</h2></div>
+      <button class="btn btn--ghost btn--sm" id="clearOrders" type="button">Clear history</button>
+    </div>
+    <div id="orderList"></div>
+  </section>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>
