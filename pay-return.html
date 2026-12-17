@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment status · MedOne Medical Supply</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .pay-return{max-width:680px;margin:56px auto;padding:28px;border:1px solid var(--line,#e3e8ef);border-radius:14px;background:#fff;box-shadow:0 10px 35px rgba(15,23,42,.06);text-align:center}
+  .pay-return h1{font-size:26px;margin:16px 0 8px}
+  .pay-return p{color:#526071;line-height:1.7;margin:8px 0}
+  .pay-return .order{font-weight:700;color:#0f172a}
+  .pay-return .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .pay-return .badge{display:inline-flex;width:58px;height:58px;border-radius:50%;align-items:center;justify-content:center;font-size:28px;background:#e8f7ee;color:#15803d}
+  .pay-return .badge.pending{background:#fff7e6;color:#b45309}
+  .pay-return .badge.fail{background:#fef2f2;color:#b91c1c}
+</style>
+</head>
+<body>
+<main class="pay-return">
+  <div id="badge" class="badge">✓</div>
+  <h1 id="title">Payment confirmed</h1>
+  <p id="message">Your payment was received. The order status has been updated to Payment received.</p>
+  <p>Order: <span id="orderNo" class="order">—</span></p>
+  <div class="actions">
+    <a class="btn btn--primary" href="index.html">Back to store</a>
+    <a class="btn" href="checkout.html">View my orders</a>
+  </div>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var orderNo = q.get('order') || '';
+  var status = q.get('status') || 'pending';
+  var badge = document.getElementById('badge');
+  var title = document.getElementById('title');
+  var message = document.getElementById('message');
+  document.getElementById('orderNo').textContent = orderNo || '—';
+  if (status === 'success') {
+    title.textContent = 'Payment confirmed';
+    message.textContent = 'Payment received. The order status has been updated to Payment received.';
+    try {
+      var key = 'medone.orders.v1';
+      var list = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(list)) {
+        var changed = false;
+        list.forEach(function (o) {
+          if (o && o.no === orderNo) {
+            o.status = 'Payment received';
+            o.paidAt = Date.now();
+            changed = true;
+          }
+        });
+        if (changed) localStorage.setItem(key, JSON.stringify(list));
+      }
+    } catch (e) {}
+  } else if (status === 'pending') {
+    badge.className = 'badge pending';
+    badge.textContent = '…';
+    title.textContent = 'Payment pending';
+    message.textContent = 'We have not received a successful payment confirmation yet. If you completed the payment, it may take a moment to update; the merchant console will reconcile it automatically.';
+  } else {
+    badge.className = 'badge fail';
+    badge.textContent = '!';
+    title.textContent = 'Payment not confirmed';
+    message.textContent = 'The payment return could not be verified. If money was deducted, keep your receipt and contact the merchant.';
+  }
+})();
+</script>
+</body>
+</html>
