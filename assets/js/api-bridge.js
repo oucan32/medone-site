@@ -87,7 +87,17 @@
     if (!href || href.indexOf('/api/pay/') !== 0) return;
     ev.preventDefault();
     base().then(function (b) {
-      window.location.href = b + href;
+      var jsonHref = href + (href.indexOf('?') >= 0 ? '&' : '?') + 'format=json';
+      return fetchTimeout(b + jsonHref, {
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+      }, 8000).then(function (r) {
+        if (!r.ok) throw new Error('payment start failed');
+        return r.json();
+      }).then(function (j) {
+        if (!j || !j.url) throw new Error('no payment url');
+        window.location.href = j.url;
+      });
     }).catch(function () {
       alert('Payment service is temporarily unavailable. Please try again in a moment.');
     });
